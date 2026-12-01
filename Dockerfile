@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-FROM cgr.dev/chainguard/python:latest-dev@sha256:3ca53097911a867be4f8190b8bc272d1465e9d95ef32ecc2cd70d841e2baeac3 AS builder
+FROM cgr.dev/chainguard/python:latest-dev@sha256:98a454b333973e5829d56719e22ea0a27588264e905c2884b51d720e8d030c4b AS builder
 
 USER root
 
@@ -29,7 +29,7 @@ RUN SECRET_KEY=build-only-secret \
     ALLOWED_HOSTS=localhost \
     python manage.py collectstatic --noinput
 
-FROM cgr.dev/chainguard/python:latest-dev@sha256:3ca53097911a867be4f8190b8bc272d1465e9d95ef32ecc2cd70d841e2baeac3 AS runtime
+FROM cgr.dev/chainguard/python:latest-dev@sha256:98a454b333973e5829d56719e22ea0a27588264e905c2884b51d720e8d030c4b AS runtime
 
 USER root
 
